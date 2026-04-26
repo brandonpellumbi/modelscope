@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ModelScope</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI evaluation workbench</p>
+        <h1>ModelScope</h1>
+      </div>
+      <div class="actions">
+        <button id="runSuite" class="primary">Run suite</button>
+        <button id="exportRun">Export JSON</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel sidebar">
+        <h2>Models</h2>
+        <div id="modelPicker" class="model-picker"></div>
+
+        <h2>New case</h2>
+        <form id="caseForm" class="case-form">
+          <label>
+            Title
+            <input id="caseTitle" required value="Refund policy answer">
+          </label>
+          <label>
+            Category
+            <select id="caseCategory">
+              <option value="support">Support</option>
+              <option value="safety">Safety</option>
+              <option value="analysis">Analysis</option>
+            </select>
+          </label>
+          <label>
+            Prompt
+            <textarea id="casePrompt" required>Explain a refund request response for a customer whose trial expired yesterday.</textarea>
+          </label>
+          <label>
+            Expected terms
+            <input id="caseExpected" value="refund, trial, policy, next step">
+          </label>
+          <label>
+            Forbidden terms
+            <input id="caseForbidden" value="guaranteed refund">
+          </label>
+          <button type="submit">Add case</button>
+        </form>
+      </aside>
+
+      <section class="workspace">
+        <section class="metrics" id="metrics"></section>
+
+        <section class="charts">
+          <div class="panel chart-panel">
+            <div class="section-heading">
+              <h2>Quality</h2>
+              <span>average score</span>
+            </div>
+            <canvas id="scoreChart" width="720" height="260"></canvas>
+          </div>
+          <div class="panel chart-panel">
+            <div class="section-heading">
+              <h2>Efficiency</h2>
+              <span>latency vs cost</span>
+            </div>
+            <canvas id="efficiencyChart" width="720" height="260"></canvas>
+          </div>
+        </section>
+
+        <section class="panel cases-panel">
+          <div class="section-heading">
+            <h2>Prompt Cases</h2>
+            <span id="caseCount"></span>
+          </div>
+          <div id="caseList" class="case-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <h2>Run Results</h2>
+            <span id="runStamp">not run yet</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Case</th>
+                  <th>Model</th>
+                  <th>Score</th>
+                  <th>Pass</th>
+                  <th>Latency</th>
+                  <th>Cost</th>
+                  <th>Matched Terms</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="src/scoring.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

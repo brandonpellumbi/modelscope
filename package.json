@@ -1,0 +1,17 @@
+{
+  "name": "modelscope",
+  "version": "0.1.0",
+  "description": "A lightweight AI prompt evaluation dashboard with mock model providers, rubric scoring, and exportable results.",
+  "private": true,
+  "scripts": {
+    "test": "node test/scoring.test.js",
+    "serve": "python3 -m http.server 4173"
+  },
+  "keywords": [
+    "ai",
+    "evaluation",
+    "prompt-engineering",
+    "dashboard"
+  ],
+  "license": "MIT"
+}
