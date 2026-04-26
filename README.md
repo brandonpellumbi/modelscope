@@ -16,6 +16,14 @@ ModelScope is a lightweight AI evaluation dashboard for comparing prompt behavio
 
 ```bash
 cd modelscope
+./run.sh
+```
+
+That runs the tests, starts the local server, and prints the URL.
+
+Manual commands:
+
+```bash
 npm test
 npm run serve
 ```

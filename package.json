@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "test": "node test/scoring.test.js",
+    "start": "npm run serve",
     "serve": "node scripts/serve.js 4173"
   },
   "keywords": [
