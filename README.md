@@ -2,6 +2,8 @@
 
 ModelScope is a lightweight AI evaluation dashboard for comparing prompt behavior across mock model providers. It is built to show AI product thinking without requiring API keys on day one.
 
+![ModelScope dashboard preview](assets/preview.png)
+
 ## What It Demonstrates
 
 - Prompt-suite design and scoring rubrics
