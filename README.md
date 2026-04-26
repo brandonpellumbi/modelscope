@@ -20,7 +20,7 @@ npm test
 npm run serve
 ```
 
-Then open `http://localhost:4173`.
+No install step is required. The server prints the exact local URL and keeps running until you press `Ctrl+C`. It starts on `http://127.0.0.1:4173`, or the next open port if that one is busy.
 
 You can also open `index.html` directly in a browser.
 
